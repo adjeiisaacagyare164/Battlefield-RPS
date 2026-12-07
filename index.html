@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Battlefield RPS — challenge the computer or a friend in an exciting rock-paper-scissors battle.">
+    <meta name="theme-color" content="#101827">
+    <title>Battlefield RPS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Landing screen -->
+    <div class="login-overlay" id="mode-pick-overlay" role="dialog" aria-modal="true" aria-labelledby="landing-title">
+        <div class="landing-box">
+            <div class="landing-icon" aria-hidden="true">🪨📄✂️</div>
+            <div class="landing-title" id="landing-title">Battlefield RPS</div>
+            <div class="landing-subtitle">A sleek rock-paper-scissors experience with fast-paced battle vibes.</div>
+            <div class="landing-actions">
+                <button type="button" class="landing-play-btn" onclick="pickMode('guest'); showLogin();">Quick Play</button>
+                <button type="button" class="landing-story-btn" onclick="pickMode('story')">📖 Story Mode</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story overlay -->
+    <div class="login-overlay" id="story-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="story-chapter-title">
+        <div class="story-box">
+            <div class="story-header">
+                <div class="story-title" id="story-chapter-title"></div>
+                <button type="button" class="lb-close" onclick="closeStory()" aria-label="Close story">✕</button>
+            </div>
+            <div class="story-chapter-desc" id="story-chapter-desc"></div>
+            <div class="story-missions" id="story-missions"></div>
+            <button type="button" class="login-btn" style="margin-top:16px;" onclick="closeStory()">▶ Play</button>
+        </div>
+    </div>
+
+    <!-- Login -->
+    <div class="login-overlay" id="login-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="login-heading">
+        <div class="login-box">
+            <div class="login-icon" aria-hidden="true">✊📄✌️</div>
+            <h2 id="login-heading">Welcome to Battlefield RPS!</h2>
+            <p id="login-message">Enter your name to play</p>
+            <label class="sr-only" for="name-input">Your name</label>
+            <input type="text" id="name-input" placeholder="Your name..." maxlength="20" autocomplete="nickname">
+            <button type="button" class="login-btn" onclick="handleLogin()">Let's Play 🎮</button>
+        </div>
+    </div>
+
+    <!-- Opponent select -->
+    <div class="mode-select-overlay" id="mode-select-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="opponent-heading">
+        <div class="mode-select-box">
+            <h2 id="opponent-heading">Choose Your Opponent</h2>
+            <p class="mode-select-sub">Who do you want to battle?</p>
+
+            <div class="opponent-cards">
+                <button type="button" class="opponent-card" onclick="selectOpponent('cpu')">
+                    <div class="opp-icon" aria-hidden="true">🤖</div>
+                    <div class="opp-title">vs CPU</div>
+                    <div class="opp-desc">Challenge the computer across difficulty levels</div>
+                </button>
+
+                <button type="button" class="opponent-card" onclick="showP2Input()">
+                    <div class="opp-icon" aria-hidden="true">👥</div>
+                    <div class="opp-title">vs Friend</div>
+                    <div class="opp-desc">Pass &amp; play on the same device</div>
+                </button>
+
+                <button type="button" class="opponent-card coming-soon" onclick="selectOpponent('online')" aria-disabled="true">
+                    <div class="opp-icon" aria-hidden="true">🌐</div>
+                    <div class="opp-title">Online</div>
+                    <div class="opp-desc">Play against anyone in the world</div>
+                    <div class="coming-soon-badge">Coming Soon</div>
+                </button>
+            </div>
+
+            <div id="p2-input-wrap" style="display:none;margin-top:24px;">
+                <p style="opacity:0.7;margin-bottom:12px;font-size:0.9rem;">Enter Player 2's name</p>
+                <label class="sr-only" for="p2-name-input">Player 2 name</label>
+                <input type="text" id="p2-name-input" placeholder="Player 2 name..." maxlength="20" autocomplete="off">
+                <button type="button" class="login-btn" style="margin-top:10px;" onclick="confirmFriend()">Start Game 🎮</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause overlay -->
+    <div id="pause-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="pause-title" onclick="togglePause()">
+        <div class="pause-box" onclick="event.stopPropagation()">
+            <div class="pause-icon" aria-hidden="true">⏸️</div>
+            <div class="pause-title" id="pause-title">Game Paused</div>
+            <p class="pause-hint">Press <kbd>Space</kbd> or <kbd>K</kbd> to resume</p>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;">
+                <button type="button" class="login-btn" style="width:auto;padding:10px 24px;" onclick="togglePause()">▶ Resume</button>
+                <button type="button" class="confirm-no" onclick="togglePause(); confirmAction('logout');">⏏ Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings overlay -->
+    <div id="settings-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="settings-title" onclick="closeSettings()">
+        <div class="settings-box" onclick="event.stopPropagation()">
+            <div class="lb-header">
+                <span id="settings-title">⚙️ Settings</span>
+                <button type="button" class="lb-close" onclick="closeSettings()" aria-label="Close settings">✕</button>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-label">🔊 Volume</div>
+                <div class="settings-vol-row">
+                    <label class="sr-only" for="vol-slider">Sound volume</label>
+                    <input type="range" id="vol-slider" min="0" max="100" value="70" oninput="setVolume(this.value)">
+                    <span class="settings-val" id="vol-val">70%</span>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-label">⏱ Timer Speed</div>
+                <div class="settings-btns">
+                    <button type="button" class="sett-btn active" id="speed-normal" onclick="setTimerSpeed('normal')">Normal</button>
+                    <button type="button" class="sett-btn" id="speed-fast" onclick="setTimerSpeed('fast')">Fast</button>
+                    <button type="button" class="sett-btn" id="speed-slow" onclick="setTimerSpeed('slow')">Slow</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-label">🤖 CPU Difficulty Override</div>
+                <div class="settings-btns">
+                    <button type="button" class="sett-btn active" id="diff-auto" onclick="setCpuDiff('auto')">Auto</button>
+                    <button type="button" class="sett-btn" id="diff-easy" onclick="setCpuDiff('easy')">Easy</button>
+                    <button type="button" class="sett-btn" id="diff-medium" onclick="setCpuDiff('medium')">Medium</button>
+                    <button type="button" class="sett-btn" id="diff-hard" onclick="setCpuDiff('hard')">Hard</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-label">🎨 UI Accent Color</div>
+                <div class="accent-swatches" id="accent-swatches"></div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-label">🧑‍⚔️ Soldier Skin</div>
+                <div class="skin-swatches" id="skin-swatches"></div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-label">🔤 Font Size</div>
+                <div class="settings-btns">
+                    <button type="button" class="sett-btn" id="font-small" onclick="setFontSize('small')">Small</button>
+                    <button type="button" class="sett-btn active" id="font-medium" onclick="setFontSize('medium')">Medium</button>
+                    <button type="button" class="sett-btn" id="font-large" onclick="setFontSize('large')">Large</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-label">♿ Accessibility</div>
+                <div class="settings-btns">
+                    <button type="button" class="sett-btn" id="btn-reduced-motion" aria-pressed="false" onclick="toggleReducedMotion()">🎞 Reduced Motion</button>
+                    <button type="button" class="sett-btn" id="btn-high-contrast" aria-pressed="false" onclick="toggleHighContrast()">🔆 High Contrast</button>
+                    <button type="button" class="sett-btn" id="btn-light-theme" aria-pressed="false" onclick="toggleLightTheme()">☀️ Light Mode</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats overlay -->
+    <div id="stats-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="stats-title" onclick="closeStats()">
+        <div class="settings-box" onclick="event.stopPropagation()" style="max-width:480px;">
+            <div class="lb-header">
+                <span id="stats-title">📊 All-Time Stats</span>
+                <button type="button" class="lb-close" onclick="closeStats()" aria-label="Close statistics">✕</button>
+            </div>
+            <div id="stats-content"></div>
+            <div class="lb-header" style="margin-top:18px;">
+                <span>📜 Match History</span>
+            </div>
+            <div id="match-history-list" class="match-history-list"></div>
+        </div>
+    </div>
+
+    <!-- Share result overlay -->
+    <div id="share-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="share-title" onclick="closeShare()">
+        <div class="settings-box share-box" onclick="event.stopPropagation()" style="max-width:400px;text-align:center;">
+            <div class="lb-header">
+                <span id="share-title">📤 Share Result</span>
+                <button type="button" class="lb-close" onclick="closeShare()" aria-label="Close sharing">✕</button>
+            </div>
+            <div class="share-card" id="share-card"></div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;">
+                <button type="button" class="login-btn" style="width:auto;padding:10px 20px;" onclick="copyShareText()">📋 Copy Text</button>
+                <button type="button" class="login-btn" style="width:auto;padding:10px 20px;background:linear-gradient(135deg,#25d366,#128c7e);" onclick="shareWhatsApp()">💬 WhatsApp</button>
+            </div>
+            <div id="share-copied" style="display:none;margin-top:8px;font-size:0.75rem;color:#00e676;" aria-live="polite">✅ Copied to clipboard!</div>
+        </div>
+    </div>
+
+    <!-- Weekly leaderboard overlay -->
+    <div id="weekly-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="weekly-title" onclick="closeWeekly()">
+        <div class="leaderboard-box" onclick="event.stopPropagation()">
+            <div class="lb-header">
+                <span id="weekly-title">📅 Weekly Board</span>
+                <button type="button" class="lb-close" onclick="closeWeekly()" aria-label="Close weekly board">✕</button>
+            </div>
+            <div class="weekly-reset-label" id="weekly-reset-label"></div>
+            <div class="lb-list" id="weekly-list"></div>
+        </div>
+    </div>
+
+    <!-- Session summary overlay -->
+    <div id="session-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="session-title" onclick="closeSession()">
+        <div class="settings-box" onclick="event.stopPropagation()" style="max-width:400px;text-align:center;">
+            <div class="lb-header">
+                <span id="session-title">📋 Session Summary</span>
+                <button type="button" class="lb-close" onclick="closeSession()" aria-label="Close session summary">✕</button>
+            </div>
+            <div id="session-content"></div>
+            <button type="button" class="login-btn" style="margin-top:16px;" onclick="closeSession()">👋 Goodbye!</button>
+        </div>
+    </div>
+
+    <!-- Milestone toast -->
+    <div id="milestone-toast" class="milestone-toast" style="display:none;" aria-live="polite"></div>
+
+    <!-- Hot hand toast -->
+    <div id="hothand-toast" class="hothand-toast" style="display:none;" aria-live="polite"></div>
+
+    <!-- Round wipe overlay -->
+    <div id="round-wipe" class="round-wipe" style="display:none;" aria-hidden="true"></div>
+
+    <!-- Undo toast -->
+    <div id="undo-toast" class="undo-toast" style="display:none;" aria-live="polite">↩ Round undone!</div>
+
+    <!-- XP / rank toast -->
+    <div id="xp-toast" class="xp-toast" style="display:none;" aria-live="polite"></div>
+
+    <!-- Floating background -->
+    <div class="floating-bg" aria-hidden="true">
+        <span>🪨</span><span>📄</span><span>✂️</span><span>🪨</span><span>📄</span>
+        <span>✂️</span><span>🪨</span><span>📄</span><span>✂️</span><span>🪨</span>
+        <span>📄</span><span>✂️</span><span>🪨</span><span>📄</span><span>✂️</span>
+    </div>
+
+    <div id="confetti-container" aria-hidden="true"></div>
+
+    <!-- Countdown overlay -->
+    <div id="countdown-overlay" style="display:none;" aria-live="assertive"></div>
+
+    <!-- Confirm popup -->
+    <div id="confirm-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="confirm-msg" onclick="cancelConfirm()">
+        <div class="confirm-box" onclick="event.stopPropagation()">
+            <div class="confirm-icon" id="confirm-icon" aria-hidden="true">⚠️</div>
+            <div class="confirm-msg" id="confirm-msg">Are you sure?</div>
+            <div class="confirm-btns">
+                <button type="button" class="confirm-yes" onclick="doConfirm()">Yes</button>
+                <button type="button" class="confirm-no" onclick="cancelConfirm()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Power-up offer -->
+    <div id="powerup-offer" style="display:none;" class="powerup-offer" aria-live="polite">
+        <div class="pu-icon" id="pu-icon" aria-hidden="true">⚡</div>
+        <div class="pu-info">
+            <div class="pu-name" id="pu-name">Power-Up!</div>
+            <div class="pu-desc" id="pu-desc"></div>
+        </div>
+        <button type="button" class="pu-claim-btn" onclick="claimPowerUp()">Claim!</button>
+    </div>
+
+    <!-- Profile popup -->
+    <div id="profile-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="profile-title" onclick="closeProfile()">
+        <div class="profile-box" onclick="event.stopPropagation()">
+            <div class="lb-header">
+                <span id="profile-title">👤 Profile</span>
+                <button type="button" class="lb-close" onclick="closeProfile()" aria-label="Close profile">✕</button>
+            </div>
+            <div class="profile-name" id="profile-name"></div>
+            <div class="profile-level" id="profile-level"></div>
+            <div class="profile-winrate" id="profile-winrate"></div>
+            <div class="profile-fav" id="profile-fav"></div>
+            <div class="profile-highscore" id="profile-highscore"></div>
+            <div class="profile-stats" id="profile-stats"></div>
+        </div>
+    </div>
+
+    <!-- Victory screen -->
+    <div id="victory-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+        <div class="victory-box">
+            <div class="victory-title" id="victory-title">🏆 Match Over!</div>
+            <div class="victory-scores">
+                <div class="victory-player">
+                    <div class="vp-name" id="victory-p1-name"></div>
+                    <div class="vp-score" id="victory-p1-score"></div>
+                </div>
+                <div class="victory-vs">VS</div>
+                <div class="victory-player">
+                    <div class="vp-name" id="victory-p2-name"></div>
+                    <div class="vp-score" id="victory-p2-score"></div>
+                </div>
+            </div>
+            <div class="victory-stats">
+                <div id="victory-wins"></div>
+                <div id="victory-streak"></div>
+            </div>
+            <button type="button" class="login-btn" style="margin-top:20px;" onclick="closeVictory()">Play Again 🎮</button>
+        </div>
+    </div>
+
+    <!-- Achievements popup -->
+    <div id="achievements-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="achievements-title" onclick="closeAchievements()">
+        <div class="leaderboard-box" onclick="event.stopPropagation()" style="max-width:500px;">
+            <div class="lb-header">
+                <span id="achievements-title">🏅 Achievements</span>
+                <button type="button" class="lb-close" onclick="closeAchievements()" aria-label="Close achievements">✕</button>
+            </div>
+            <div class="achievements-list" id="achievements-list"></div>
+        </div>
+    </div>
+
+    <!-- Leaderboard popup -->
+    <div id="leaderboard-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="leaderboard-title" onclick="closeLeaderboard()">
+        <div class="leaderboard-box" onclick="event.stopPropagation()">
+            <div class="lb-header">
+                <span id="leaderboard-title">🏆 Leaderboard</span>
+                <button type="button" class="lb-close" onclick="closeLeaderboard()" aria-label="Close leaderboard">✕</button>
+            </div>
+            <div class="lb-list" id="lb-list"></div>
+        </div>
+    </div>
+
+    <!-- Personal best toast -->
+    <div id="pb-toast" class="pb-toast" style="display:none;" aria-live="polite">🏅 New Personal Best!</div>
+
+    <!-- Main game -->
+    <main class="game-container">
+
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-brand">
+                <h1>Battlefield RPS</h1>
+                <p class="welcome-name" id="welcome-name"></p>
+
+                <!-- Win ratio bar -->
+                <div class="winratio-wrap" id="winratio-wrap" style="display:none;">
+                    <span class="winratio-label" id="winratio-label">W:0 L:0 T:0</span>
+                    <div class="winratio-bar-bg">
+                        <div class="winratio-win" id="winratio-win" style="width:0%"></div>
+                        <div class="winratio-tie" id="winratio-tie" style="width:0%"></div>
+                        <div class="winratio-lose" id="winratio-lose" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="game-tools" aria-label="Game controls">
+                <button type="button" class="tool-btn" id="pause-fab" aria-pressed="false" onclick="togglePause()" aria-label="Pause game" title="Pause game (Space)">⏸</button>
+                <button type="button" class="tool-btn" id="sound-fab" aria-pressed="false" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+                <button type="button" class="tool-btn" id="theme-fab" onclick="cycleTheme()" aria-label="Change theme" title="Change theme">🎨</button>
+                <button type="button" class="tool-btn" id="avatar-fab" onclick="cycleAvatar()" aria-label="Change avatar" title="Change avatar">👤</button>
+                <button type="button" class="tool-btn" id="settings-fab" onclick="openSettings()" aria-label="Open settings" title="Settings">⚙️</button>
+            </nav>
+
+            <div class="header-right">
+                <!-- Score panel -->
+                <div class="highscore-panel">
+                    <button type="button" class="score-block score-block-btn" onclick="openLeaderboard()" title="View leaderboard" aria-label="Open leaderboard">
+                        <span class="score-label">🏆 High Score <span class="hs-tap">▾</span></span>
+                        <span class="score-value" id="highscore">0</span>
+                        <span class="score-user" id="highscore-user"></span>
+                    </button>
+                    <div class="score-divider"></div>
+                    <div class="score-block">
+                        <div class="score-label">⚡ Score</div>
+                        <div class="score-value" id="current-score">0</div>
+                    </div>
+                    <div class="score-divider"></div>
+                    <div class="highscore-streak">Streak: <span id="streak">0</span></div>
+                </div>
+
+                <div class="opponent-indicator" id="opponent-indicator">
+                    <span id="opponent-label">🤖 vs CPU</span>
+                    <button type="button" class="change-opp-btn" onclick="confirmAction('change')">Change</button>
+                    <button type="button" class="change-opp-btn" onclick="openProfile()">👤 Profile</button>
+                    <button type="button" class="change-opp-btn" onclick="confirmAction('logout')">⏏ Log Out</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Battlefield strip -->
+        <section class="battlefield" id="battlefield" aria-label="Battlefield">
+            <div class="bf-side" id="bf-player-side">
+                <div class="bf-label">⚔️ <span id="bf-p1-name">You</span></div>
+                <div class="bf-army" id="bf-player-army">
+                    <span class="soldier" style="--d:0s">🧑‍⚔️</span>
+                    <span class="soldier" style="--d:0.1s">🧑‍⚔️</span>
+                    <span class="soldier" style="--d:0.2s">🧑‍⚔️</span>
+                    <span class="soldier" style="--d:0.3s">🧑‍⚔️</span>
+                    <span class="soldier" style="--d:0.4s">🧑‍⚔️</span>
+                </div>
+                <div class="bf-hp-wrap">
+                    <div class="bf-hp-bar">
+                        <div class="bf-hp-fill" id="bf-player-hp" style="width:100%"></div>
+                    </div>
+                    <span class="bf-hp-label" id="bf-player-hp-label">HP:5</span>
+                </div>
+            </div>
+
+            <div class="bf-center">
+                <div class="bf-explosion" id="bf-explosion" aria-hidden="true">💥</div>
+                <div class="bf-divider"></div>
+                <div class="bf-round-result" id="bf-round-result" aria-live="polite"></div>
+            </div>
+
+            <div class="bf-side" id="bf-cpu-side">
+                <div class="bf-label">🤖 <span id="bf-p2-name">CPU</span></div>
+                <div class="bf-army" id="bf-cpu-army">
+                    <span class="soldier enemy" style="--d:0s">🤖</span>
+                    <span class="soldier enemy" style="--d:0.1s">🤖</span>
+                    <span class="soldier enemy" style="--d:0.2s">🤖</span>
+                    <span class="soldier enemy" style="--d:0.3s">🤖</span>
+                    <span class="soldier enemy" style="--d:0.4s">🤖</span>
+                </div>
+                <div class="bf-hp-wrap">
+                    <div class="bf-hp-bar">
+                        <div class="bf-hp-fill bf-hp-cpu" id="bf-cpu-hp" style="width:100%"></div>
+                    </div>
+                    <span class="bf-hp-label" id="bf-cpu-hp-label">HP:5</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story HUD -->
+        <div class="story-hud" id="story-hud" style="display:none;">
+            <div class="story-hud-chapter" id="story-hud-chapter"></div>
+            <div class="story-hud-mission" id="story-hud-mission"></div>
+            <div class="story-hud-progress-bg">
+                <div class="story-hud-progress-fill" id="story-hud-fill"></div>
+            </div>
+            <button type="button" class="change-opp-btn" onclick="openStory()">📖 Missions</button>
+        </div>
+
+        <!-- Game area -->
+        <section class="game-left">
+
+            <div class="level-bar" id="level-bar">
+                <div class="level-badge level-1" id="level-badge">⭐ Level 1 — Beginner</div>
+                <div class="level-progress-bg">
+                    <div class="level-progress-fill" id="level-progress-fill"></div>
+                </div>
+                <div class="level-progress-label" id="level-progress-label">0/3 wins · 0/3 losses</div>
+                <button type="button" class="reset-level-btn" onclick="resetLevel()">↺ Reset</button>
+            </div>
+
+            <!-- XP bar -->
+            <div class="xp-bar-wrap" id="xp-bar-wrap">
+                <div class="xp-label">
+                    <span id="xp-rank-title">Rookie</span> ·
+                    <span id="xp-val">0</span> XP
+                </div>
+                <div class="xp-bar-bg">
+                    <div class="xp-bar-fill" id="xp-bar-fill" style="width:0%"></div>
+                </div>
+            </div>
+
+            <!-- Game Mode Selector -->
+            <div class="mode-selector" role="group" aria-label="Game mode">
+                <button type="button" class="mode-btn active" id="mode-free" onclick="setGameMode('free')">Free Play</button>
+                <button type="button" class="mode-btn" id="mode-bo5" onclick="setGameMode('bo5')">Best of 5</button>
+                <button type="button" class="mode-btn" id="mode-sd" onclick="startSuddenDeath()">💀 Sudden Death</button>
+            </div>
+
+            <div class="characters" aria-hidden="true">
+                <div class="char">✊</div>
+                <div class="char">🖐️</div>
+                <div class="char">✌️</div>
+            </div>
+
+            <div class="timer-wrap" id="timer-wrap" style="display:none;">
+                <div class="timer-bar-bg">
+                    <div class="timer-bar" id="timer-bar"></div>
+                </div>
+                <span class="timer-text" id="timer-text">30</span>
+            </div>
+
+            <div class="friend-screen" id="friend-screen" style="display:none;">
+                <div class="friend-turn-label" id="friend-turn-label">Player 1's turn</div>
+                <p class="friend-hint">Make your pick — opponent, look away!</p>
+            </div>
+
+            <!-- Status panel -->
+            <div class="status-panel">
+                <div class="bo5-tracker" id="bo5-tracker">
+                    <div class="bo5-side">
+                        <span class="bo5-label" id="bo5-p1-label">You</span>
+                        <span class="bo5-score" id="bo5-player">0</span>
+                    </div>
+                    <span class="bo5-sep">:</span>
+                    <div class="bo5-side">
+                        <span class="bo5-score" id="bo5-cpu">0</span>
+                        <span class="bo5-label" id="bo5-p2-label">CPU</span>
+                    </div>
+                    <div class="bo5-rounds" id="bo5-rounds">Free Play</div>
+                </div>
+
+                <div class="vs-display" id="vs-display" style="display:none;">
+                    <div class="pick-wrap">
+                        <div class="pick-label" id="vs-p1-label">You</div>
+                        <div class="pick-emoji" id="player-pick"></div>
+                    </div>
+                    <span class="vs-text">VS</span>
+                    <div class="pick-wrap">
+                        <div class="pick-label" id="vs-p2-label">CPU</div>
+                        <div class="pick-emoji" id="cpu-pick"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="streak-msg" id="streak-msg"></div>
+            <div class="combo-display" id="combo-display" style="display:none;"></div>
+            <div id="result" aria-live="polite" aria-atomic="true"></div>
+
+            <p class="subtitle" id="subtitle">Choose your weapon!</p>
+
+            <!-- RPS legend -->
+            <div class="rps-legend">
+                <span class="legend-item">✊ beats ✌️</span>
+                <span class="legend-sep">·</span>
+                <span class="legend-item">✌️ beats 🖐️</span>
+                <span class="legend-sep">·</span>
+                <span class="legend-item">🖐️ beats ✊</span>
+            </div>
+
+            <!-- Player choices -->
+            <div class="hand-buttons" id="hand-buttons">
+                <button type="button" class="hand-btn rock-hand" onclick="play(event, 'rock')" title="Rock [R]" aria-label="Choose rock">
+                    <div class="hand-icon">✊</div>
+                    <div class="hand-label">Rock</div>
+                    <div class="hand-key">R</div>
+                </button>
+                <button type="button" class="hand-btn paper-hand" onclick="play(event, 'paper')" title="Paper [P]" aria-label="Choose paper">
+                    <div class="hand-icon">🖐️</div>
+                    <div class="hand-label">Paper</div>
+                    <div class="hand-key">P</div>
+                </button>
+                <button type="button" class="hand-btn scissors-hand" onclick="play(event, 'scissors')" title="Scissors [S]" aria-label="Choose scissors">
+                    <div class="hand-icon">✌️</div>
+                    <div class="hand-label">Scissors</div>
+                    <div class="hand-key">S</div>
+                </button>
+            </div>
+
+            <div class="bottom-bar">
+                <button type="button" class="reset-btn" onclick="resetGame()">🔄 Play Again</button>
+                <button type="button" class="ach-open-btn" onclick="openAchievements()">🏅 Achievements</button>
+                <button type="button" class="ach-open-btn" onclick="openStats()">📊 Stats</button>
+                <button type="button" class="ach-open-btn" onclick="openWeekly()">📅 Weekly</button>
+                <button type="button" class="ach-open-btn" onclick="openShare()">📤 Share</button>
+                <button type="button" class="ach-open-btn" id="undo-btn" onclick="undoLastRound()" style="display:none;">↩ Undo</button>
+            </div>
+
+            <!-- History -->
+            <div class="history-wrap">
+                <div class="history-title">Last 5 Rounds</div>
+                <div class="history-list" id="history-list">
+                    <span class="history-empty">No rounds yet</span>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
