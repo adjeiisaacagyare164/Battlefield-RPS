@@ -1,0 +1,318 @@
+/* ==========================================================
+   LAYOUT — Floating Background, Arena Shell & Top Command Bar
+   ========================================================== */
+
+/* ── Floating Background ── */
+.floating-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-bg span {
+    position: absolute;
+    font-size: 1.75rem;
+    opacity: 0.045;
+    filter: blur(0.5px);
+    animation: floatUp linear infinite;
+}
+
+.floating-bg span:nth-child(1)  { left: 5%;  animation-duration: 11s; animation-delay: 0s; }
+.floating-bg span:nth-child(2)  { left: 12%; animation-duration: 14s; animation-delay: 1s; }
+.floating-bg span:nth-child(3)  { left: 20%; animation-duration: 10s; animation-delay: 2s; }
+.floating-bg span:nth-child(4)  { left: 30%; animation-duration: 13s; animation-delay: 0.5s; }
+.floating-bg span:nth-child(5)  { left: 40%; animation-duration: 12s; animation-delay: 3s; }
+.floating-bg span:nth-child(6)  { left: 50%; animation-duration: 9s;  animation-delay: 1.5s; }
+.floating-bg span:nth-child(7)  { left: 60%; animation-duration: 15s; animation-delay: 2.5s; }
+.floating-bg span:nth-child(8)  { left: 70%; animation-duration: 11s; animation-delay: 0.8s; }
+.floating-bg span:nth-child(9)  { left: 78%; animation-duration: 13s; animation-delay: 4s; }
+.floating-bg span:nth-child(10) { left: 85%; animation-duration: 10s; animation-delay: 1.2s; }
+.floating-bg span:nth-child(11) { left: 92%; animation-duration: 12s; animation-delay: 3.5s; }
+.floating-bg span:nth-child(12) { left: 8%;  animation-duration: 16s; animation-delay: 2s; }
+.floating-bg span:nth-child(13) { left: 35%; animation-duration: 11s; animation-delay: 5s; }
+.floating-bg span:nth-child(14) { left: 55%; animation-duration: 14s; animation-delay: 0.3s; }
+.floating-bg span:nth-child(15) { left: 75%; animation-duration: 10s; animation-delay: 4.5s; }
+
+@keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.045; }
+    90%  { opacity: 0.045; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ── Main Game Container ── */
+.game-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1160px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    background: rgba(9, 13, 24, 0.56);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid var(--surface-border);
+    border-right: 1px solid var(--surface-border);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 18px 14px;
+}
+
+/* ── Top Command Bar ── */
+.game-header {
+    display: grid;
+    grid-template-columns: minmax(210px, 1fr) auto minmax(210px, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    box-shadow: inset 0 1px 0 var(--surface-highlight), 0 8px 24px rgba(0, 0, 0, 0.25);
+    border-radius: 16px;
+}
+
+.header-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.brand-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-emblem {
+    font-size: 1.05rem;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(168, 85, 247, 0.28));
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.game-header h1 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff, #cbd5e1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.player-identity-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.player-avatar {
+    font-size: 0.92rem;
+    line-height: 1;
+}
+
+.welcome-name {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.game-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.tool-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--surface-border);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s var(--ease-spring), background 0.18s ease, border-color 0.18s ease;
+}
+
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+.tool-btn:active {
+    transform: translateY(0) scale(0.95);
+}
+
+.tool-btn.muted {
+    opacity: 0.6;
+    border-color: rgba(244, 63, 94, 0.55);
+    background: rgba(244, 63, 94, 0.12);
+}
+
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+/* ── Scoreboard HUD ── */
+.highscore-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(7, 11, 20, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px;
+    padding: 6px 14px;
+    color: var(--text-primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    font-variant-numeric: tabular-nums;
+}
+
+.score-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    text-align: center;
+    min-width: 58px;
+}
+
+.score-block-btn {
+    background: transparent;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 10px;
+    transition: background 0.18s ease, transform 0.18s var(--ease-spring);
+}
+
+.score-block-btn:hover {
+    background: rgba(251, 191, 36, 0.12);
+    transform: translateY(-1px);
+}
+
+.score-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+}
+
+.hs-tap {
+    font-size: 0.65rem;
+    color: var(--gold);
+}
+
+.score-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1.1;
+}
+
+.score-value.streak-val {
+    color: #38bdf8;
+}
+
+.score-user {
+    font-size: 0.58rem;
+    color: var(--text-secondary);
+    max-width: 78px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.score-divider {
+    width: 1px;
+    height: 30px;
+    background: var(--surface-border);
+}
+
+.opponent-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+#opponent-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-right: 2px;
+}
+
+.change-opp-btn {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--surface-border);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.change-opp-btn:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
+}
+
+.change-opp-btn.danger-pill:hover {
+    background: rgba(244, 63, 94, 0.18);
+    border-color: rgba(244, 63, 94, 0.55);
+    color: #fda4af;
+}
+
+/* ── Win Ratio Bar ── */
+.winratio-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.winratio-label {
+    font-size: 0.64rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.winratio-bar-bg {
+    display: flex;
+    width: 90px;
+    height: 5px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.winratio-win  { background: var(--win); transition: width 0.5s var(--ease-spring); }
+.winratio-tie  { background: var(--tie); transition: width 0.5s var(--ease-spring); }
+.winratio-lose { background: var(--lose); transition: width 0.5s var(--ease-spring); }

@@ -1,0 +1,292 @@
+/* ==========================================================
+   BATTLEFIELD — Squad Health Strip, Animations & Story HUD
+   ========================================================== */
+
+.battlefield {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.55));
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    gap: 14px;
+    box-shadow: inset 0 1px 0 var(--surface-highlight), 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.bf-side {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.bf-side-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.bf-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bf-army {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+#bf-cpu-side .bf-army {
+    justify-content: flex-end;
+}
+
+.bf-hp-wrap {
+    width: 100%;
+}
+
+.bf-hp-bar {
+    width: 100%;
+    height: 7px;
+    background: rgba(148, 163, 184, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bf-hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #38bdf8);
+    border-radius: 999px;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+    transition: width 0.4s var(--ease-spring);
+}
+
+.bf-hp-cpu {
+    background: linear-gradient(90deg, #f97316, #f43f5e);
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.45);
+}
+
+.bf-hp-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.bf-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 96px;
+}
+
+.bf-explosion {
+    font-size: 1.45rem;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.2s ease, transform 0.2s var(--ease-spring);
+    line-height: 1;
+}
+
+.bf-explosion.show {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.bf-vs-badge {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--text-secondary);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--surface-border);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.bf-round-result {
+    font-size: 0.68rem;
+    font-weight: 700;
+    min-height: 16px;
+    text-align: center;
+    color: var(--gold);
+}
+
+.soldier {
+    font-size: 1.15rem;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    animation: soldierBob 1.6s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+    transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+}
+
+.soldier.enemy {
+    animation-direction: alternate-reverse;
+}
+
+.soldier.dead {
+    opacity: 0.2;
+    filter: grayscale(1);
+    transform: scale(0.88);
+}
+
+.soldier.attack {
+    animation: soldierAttack 0.42s var(--ease-spring);
+}
+
+@keyframes soldierBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
+}
+
+@keyframes soldierAttack {
+    0%, 100% { transform: translateX(0); }
+    45%      { transform: translateX(10px) scale(1.12); }
+}
+
+.trash-talk-bubble {
+    position: absolute;
+    bottom: 108%;
+    right: 0;
+    background: linear-gradient(135deg, #e11d48, #f43f5e);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 10px 10px 2px 10px;
+    z-index: 20;
+    max-width: 200px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
+    animation: popIn 0.22s var(--ease-spring);
+}
+
+/* ── Story HUD & Story Modal ── */
+.story-hud {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.08), rgba(59, 130, 246, 0.08));
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 12px;
+    padding: 7px 12px;
+    width: 100%;
+}
+
+.story-hud-chapter {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.story-hud-mission {
+    font-size: 0.72rem;
+    color: var(--text-primary);
+    opacity: 0.9;
+    flex: 1;
+}
+
+.story-hud-progress-bg {
+    width: 110px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.story-hud-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #a855f7);
+    border-radius: 999px;
+    transition: width 0.4s var(--ease-spring);
+}
+
+.story-box {
+    background: var(--surface-elevated);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--surface-border);
+    border-radius: 22px;
+    padding: 26px 28px;
+    color: var(--text-primary);
+    width: min(94%, 500px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    animation: popIn 0.3s var(--ease-spring);
+    max-height: 85dvh;
+    overflow-y: auto;
+}
+
+.story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.story-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--gold);
+}
+
+.story-chapter-desc {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.story-missions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.story-mission-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--surface-border);
+}
+
+.story-mission-row.sm-active {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(56, 189, 248, 0.5);
+}
+
+.story-mission-row.sm-done {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.45);
+}
+
+.story-mission-row.sm-locked {
+    opacity: 0.52;
+}
+
+.sm-icon  { font-size: 1.3rem; }
+.sm-info  { flex: 1; text-align: left; }
+.sm-title { font-size: 0.92rem; font-weight: 700; }
+.sm-desc  { font-size: 0.78rem; color: var(--text-secondary); }
+.sm-prog  { font-size: 0.74rem; color: #38bdf8; font-weight: 700; margin-top: 3px; }
