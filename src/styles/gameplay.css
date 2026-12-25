@@ -19,6 +19,8 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-muted);
+    text-align: center;
+    width: 100%;
 }
 
 #result {
@@ -28,6 +30,8 @@
     letter-spacing: 0.05em;
     text-transform: uppercase;
     min-height: 26px;
+    text-align: center;
+    width: 100%;
 }
 
 #result.win  { color: var(--teal);   text-shadow: 0 0 18px var(--teal-glow); }
@@ -38,6 +42,8 @@
     font-size: 0.8rem;
     color: var(--gold-bright);
     font-weight: 600;
+    text-align: center;
+    width: 100%;
 }
 
 .combo-display {

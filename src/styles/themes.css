@@ -52,39 +52,412 @@ body.font-small  { font-size: 13px; }
 body.font-medium { font-size: 16px; }
 body.font-large  { font-size: 18.5px; }
 
-/* ── Responsive Breakpoints ───────────────────────────────── */
+/* ── Responsive Breakpoints & Overlay Scroll-Lock ─────────── */
+body:has(#mode-pick-overlay:not([style*="none"])),
+body:has(.login-overlay[style*="flex"]),
+body:has(.mode-select-overlay[style*="flex"]),
+body:has(.hub-overlay[style*="flex"]),
+body:has(.pause-screen[style*="flex"]),
+body:has(#settings-overlay[style*="flex"]),
+body:has(#stats-overlay[style*="flex"]),
+body:has(#about-overlay[style*="flex"]),
+body:has(#share-overlay[style*="flex"]),
+body:has(#weekly-overlay[style*="flex"]),
+body:has(#session-overlay[style*="flex"]),
+body:has(#profile-overlay[style*="flex"]),
+body:has(#victory-overlay[style*="flex"]),
+body:has(#achievements-overlay[style*="flex"]),
+body:has(#leaderboard-overlay[style*="flex"]),
+body:has(#confirm-overlay[style*="flex"]) {
+    overflow: hidden;
+}
+
+/* Prevent footer horizontal overflow on narrow laptops & tablets */
+@media (max-width: 1120px) {
+    .arena-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow-x: visible;
+        gap: 10px 14px;
+    }
+    .prog-cluster,
+    .history-wrap,
+    .bottom-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        flex-shrink: 1;
+    }
+}
+
+/* Tablet & Compact Landscape */
 @media (max-width: 980px) {
     .battlefield {
         grid-template-columns: 1fr;
         justify-items: center;
-        gap: 16px;
+        gap: 14px;
     }
-    .bf-left, .bf-right { align-items: center; }
+    .bf-left, .bf-right {
+        align-items: center;
+        width: 100%;
+    }
     .bf-right .bf-hp-wrap { flex-direction: row; }
-    .vs-stage { min-width: min(100%, 400px); margin-top: 12px; }
-    .hub-cards-grid { grid-template-columns: repeat(2, 1fr); }
-    .hub-actions-row { grid-template-columns: 1fr; }
+    .bf-hp-wrap { max-width: 280px; }
+    .vs-stage {
+        width: 100%;
+        min-width: 0;
+        max-width: 440px;
+        margin-top: 12px;
+        padding: 12px 16px 14px;
+    }
     .hud-center-meta { display: none; }
+
+    /* Home Hub topbar wraps cleanly on tablets */
+    .hub-topbar {
+        flex-wrap: wrap;
+        padding: 0 12px 8px 0;
+        gap: 8px;
+        min-height: 0;
+    }
+    .hub-nav {
+        align-self: center;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .hub-tab {
+        padding: 8px 12px;
+        font-size: 0.82rem;
+    }
+    .hub-topbar-actions {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-left: 12px;
+    }
+    .hud-pill-btn {
+        padding: 6px 10px;
+        font-size: 0.74rem;
+    }
+    .hub-content { padding: 18px; }
+    .hub-frame { padding: 24px 20px 22px; }
+    .hub-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+    .hub-actions-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .hub-wide-btn {
+        min-height: 54px;
+        font-size: 0.92rem;
+        padding: 10px 12px;
+    }
 }
 
+/* Phones & Small Viewports */
 @media (max-width: 720px) {
-    .game-container { padding: 0 10px 14px; }
-    .hud-header { flex-wrap: wrap; gap: 10px; }
-    .brand-title { font-size: 1.25rem; }
-    .brand-plate { padding: 8px 24px 8px 12px; }
-    .hand-buttons {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
+    .game-container { padding: 0 8px 12px; }
+
+    /* Compact 2-row header with zero right-edge clipping */
+    .hud-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0 0 8px;
+        margin-bottom: 10px;
     }
-    .hand-btn { min-height: 148px; padding: 14px 8px; }
-    .hand-icon svg { width: 52px; height: 52px; }
-    .hand-label { font-size: 0.98rem; }
-    .hand-beats { font-size: 0.65rem; }
-    .banner-plate { font-size: 1.15rem; padding: 7px 16px; }
-    .fighter-box { width: 96px; height: 96px; }
+    .brand-plate {
+        width: 100%;
+        padding: 8px 18px 8px 10px;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    }
+    .brand-plate::after { right: 14px; }
+    .brand-title { font-size: 1.2rem; }
+    .brand-swords { width: 28px; height: 28px; }
+    .brand-meta { flex-wrap: wrap; gap: 6px; }
+    .hud-right {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 2px;
+        flex-shrink: 1;
+    }
+    .tool-group {
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+    .tool-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 0.9rem;
+    }
+    .streak-badge-hex {
+        padding: 4px 10px 4px 6px;
+        gap: 6px;
+    }
+    .hex-icon {
+        width: 28px;
+        height: 30px;
+    }
+    .streak-num { font-size: 1.05rem; }
+
+    /* Arena container & shields */
+    .arena-frame { padding: 12px 10px 12px; }
+    .soldier.shield-pip {
+        width: 36px;
+        height: 36px;
+    }
+    .soldier.shield-pip svg {
+        width: 26px;
+        height: 30px;
+    }
+    .bf-army { gap: 6px; }
+    .bf-side { gap: 6px; }
+    .bf-label { font-size: 0.88rem; }
+
+    /* Center VS stage fits inside mobile arena without protrusion */
+    .vs-stage {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 10px 12px;
+        margin-top: 14px;
+    }
+    .score-notch { margin-top: -24px; margin-bottom: 10px; }
+    .score-wing { width: 26px; }
+    .score-notch-body { padding: 4px 18px 5px; }
+    .score-notch-nums { font-size: 1.3rem; }
+    .vs-display { gap: 10px; }
+    .fighter-box {
+        width: 92px;
+        height: 92px;
+        padding: 6px;
+    }
+    .fighter-slot { min-height: 48px; font-size: 2.2rem; }
+    .fighter-slot svg { width: 48px; height: 48px; }
+    .fighter-label { font-size: 0.7rem; }
+    .vs-cross { width: 40px; height: 40px; }
+    .vs-x-svg { width: 38px; height: 38px; }
+
+    /* Status & banner */
+    #result { font-size: 1.02rem; }
+    .weapon-banner { gap: 10px; margin: 4px 0 10px; }
+    .banner-plate {
+        font-size: 1.05rem;
+        padding: 6px 14px;
+        gap: 6px;
+    }
+
+    /* 3 Weapon Cards fit cleanly without clipping SCISSORS */
+    .hand-buttons {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 2px 0 10px;
+    }
+    .hand-btn {
+        min-height: 132px;
+        padding: 12px 4px 10px;
+        gap: 3px;
+    }
+    .hand-btn::before { inset: 4px; }
+    .hand-btn::after { inset: 22px 0; border-left-width: 2px; border-right-width: 2px; }
+    .hand-icon svg { width: 46px; height: 46px; }
+    .hand-label {
+        font-size: 0.82rem;
+        letter-spacing: 0.03em;
+    }
+    .hand-beats {
+        font-size: 0.62rem;
+        line-height: 1.15;
+        text-align: center;
+    }
+    .hand-key {
+        top: 6px;
+        right: 6px;
+        width: 18px;
+        height: 18px;
+        font-size: 0.6rem;
+    }
+
+    /* Footer stacks cleanly with generous tap targets, zero horizontal scrollbar */
+    .arena-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding-top: 10px;
+        overflow-x: visible;
+    }
+    .prog-cluster {
+        gap: 6px 10px;
+        justify-content: center;
+    }
+    .level-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .history-wrap {
+        gap: 6px;
+        justify-content: center;
+    }
+    .history-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+    .bottom-bar {
+        gap: 6px;
+        justify-content: center;
+    }
+    .mode-btn {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+    }
+    .mini-hud-btn {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+    }
+
+    /* Floating toasts sit cleanly at bottom center instead of covering header/HP */
+    .milestone-toast,
+    .hothand-toast,
+    .xp-toast,
+    .pb-toast,
+    .undo-toast {
+        top: auto;
+        bottom: 14px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        text-align: center;
+        font-size: 0.78rem;
+        padding: 8px 14px;
+    }
+
+    /* Home Hub fits comfortably on small phones with zero clipped top card */
+    .hub-topbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0 0 8px;
+        gap: 6px;
+    }
+    .hub-topbar .brand-plate {
+        width: 100%;
+    }
+    .hub-nav {
+        justify-content: center;
+        padding: 0 8px;
+    }
+    .hub-topbar-actions {
+        justify-content: center;
+        padding: 0 8px;
+    }
+    .hub-content {
+        padding: 12px;
+        align-items: flex-start;
+    }
+    .hub-frame {
+        padding: 16px 12px;
+        margin: 0;
+    }
+    .hub-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+    .hub-mode-card {
+        min-height: 158px;
+        padding: 10px 8px;
+    }
+    .hub-card-label {
+        font-size: 0.86rem;
+        margin-top: 6px;
+        text-align: center;
+    }
+    .hub-card-art svg {
+        width: 52px;
+        height: 52px;
+    }
+    .hub-mini-preview { padding: 6px 7px; }
+    .mini-preview-stats strong { font-size: 0.86rem; }
+    .hub-play-orb { width: 34px; height: 34px; margin: 2px auto 4px; }
+    .hub-play-orb svg { width: 16px; height: 16px; }
+    .hub-actions-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    .hub-wide-btn {
+        width: 100%;
+        min-height: 46px;
+        font-size: 0.92rem;
+    }
+    .hub-sec-btn {
+        padding: 7px 14px;
+        font-size: 0.72rem;
+    }
+
+    /* Pause overlay uses flex flow so modal never overlaps top pill or bottom dock */
+    .pause-screen {
+        justify-content: space-between;
+        padding: 14px 12px 0;
+        gap: 12px;
+        overflow-y: auto;
+    }
+    .pause-top-pill {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        flex-shrink: 0;
+    }
+    .pause-box {
+        margin-bottom: 0;
+        padding: 24px 18px 22px;
+        max-width: 100%;
+    }
+    .pause-emblem { width: 64px; height: 64px; margin-bottom: 12px; }
+    .pause-title { font-size: 1.75rem; }
+    .pause-cta-row { margin-top: 18px; gap: 10px; }
+    .pause-resume-btn, .pause-logout-btn {
+        min-width: 126px;
+        padding: 10px 18px;
+        font-size: 0.86rem;
+    }
+    .pause-dock {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        width: calc(100% + 24px);
+        margin: 0 -12px;
+        padding: 10px 12px 12px;
+        flex-shrink: 0;
+    }
+    .dock-btn { padding: 6px 12px; font-size: 0.72rem; }
+    .dock-link { padding: 3px 8px; font-size: 0.72rem; }
+
+    /* Modals & Dialogs */
     .opponent-cards { grid-template-columns: 1fr; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    .hub-topbar { flex-wrap: wrap; padding: 8px 12px; }
-    .hub-cards-grid { grid-template-columns: 1fr; }
-    .arena-footer { justify-content: center; }
+    .landing-box, .login-box, .mode-select-box, .story-box,
+    .settings-box, .leaderboard-box, .profile-box, .victory-box, .confirm-box {
+        padding: 22px 16px;
+    }
+    .landing-title { font-size: 1.7rem; }
+    .about-keys { grid-template-columns: 1fr; }
+    .story-hud { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+    .story-hud-progress-bg { width: 100%; order: 3; }
+    .mh-row { grid-template-columns: 1fr auto auto; gap: 6px; font-size: 0.72rem; }
+    .mh-date { display: none; }
+}
+
+/* Extra-small phones (<= 400px) */
+@media (max-width: 400px) {
+    .fighter-box { width: 82px; height: 82px; }
+    .hand-label { font-size: 0.74rem; }
+    .hand-beats { font-size: 0.56rem; }
+    .hand-icon svg { width: 40px; height: 40px; }
+    .hub-card-label { font-size: 0.78rem; }
 }
