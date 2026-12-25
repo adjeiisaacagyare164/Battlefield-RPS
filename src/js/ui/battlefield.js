@@ -16,19 +16,15 @@ function initBattlefield() {
 function renderBfArmy(id, hp, isEnemy) {
     const el = document.getElementById(id);
     if (!el) return;
-    const icon = isEnemy
-        ? (GameState.session.opponent === "friend" ? "👤" : "🤖")
-        : GameState.settings.soldierSkin;
 
-    if (el.children.length !== 5) {
+    if (el.children.length !== 5 || !el.children[0].querySelector("svg")) {
         el.innerHTML = Array.from({ length: 5 }, (_, i) =>
-            `<span class="soldier ${isEnemy ? "enemy" : ""}" style="--d:${i * 0.1}s"></span>`
+            `<span class="soldier ${isEnemy ? "enemy " : ""}shield-pip" style="--d:${i * 0.08}s"><svg width="34" height="38" aria-hidden="true"><use href="#icon-shield"/></svg></span>`
         ).join("");
     }
 
     const soldiers = el.children;
     for (let i = 0; i < soldiers.length; i++) {
-        if (soldiers[i].textContent !== icon) soldiers[i].textContent = icon;
         soldiers[i].classList.toggle("dead", i >= hp);
     }
 }

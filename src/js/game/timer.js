@@ -91,7 +91,8 @@ function togglePause() {
 
     if (s.isPaused) {
         clearInterval(GameState.timer.interval);
-        if (fab) fab.textContent = "▶";
+        if (fab) fab.innerHTML = `<svg width="16" height="16"><use href="#icon-play"/></svg>`;
+        if (typeof syncPauseDock === "function") syncPauseDock();
         if (pauseOverlay) pauseOverlay.style.display = "flex";
         if (bar) { bar.classList.add("paused"); bar.style.transition = "none"; }
         if (resultEl) resultEl.classList.add("paused-pulse");
@@ -101,7 +102,7 @@ function togglePause() {
         playPauseSound();
         startLoginAmbient();
     } else {
-        if (fab) fab.textContent = "⏸";
+        if (fab) fab.innerHTML = `<svg width="16" height="16"><use href="#icon-pause"/></svg>`;
         if (pauseOverlay) pauseOverlay.style.display = "none";
         if (bar) { bar.classList.remove("paused"); bar.style.transition = ""; }
         if (resultEl) resultEl.classList.remove("paused-pulse");

@@ -1,221 +1,90 @@
-/* ==========================================================
-   THEMES — Themes, Accessibility Modes & Responsive Layout
-   ========================================================== */
+/* ============================================================================
+   THEMES & RESPONSIVE: Color Themes, Accessibility Modes & Breakpoints
+   ============================================================================ */
 
-/* ── Themes ── */
-body.theme-fire   { background: radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.25), transparent 45%), linear-gradient(155deg, #120703, #2b1005, #4a1906) !important; }
-body.theme-ice    { background: radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.25), transparent 45%), linear-gradient(155deg, #041322, #072944, #0c4469) !important; }
-body.theme-forest { background: radial-gradient(circle at 25% 80%, rgba(34, 197, 94, 0.2), transparent 45%), linear-gradient(155deg, #061309, #0e2913, #17401e) !important; }
-body.theme-neon   { background: radial-gradient(circle at 75% 20%, rgba(232, 121, 249, 0.25), transparent 45%), linear-gradient(155deg, #090318, #170638, #280b58) !important; }
-body.theme-sunset { background: radial-gradient(circle at 80% 20%, rgba(244, 63, 94, 0.22), transparent 45%), linear-gradient(155deg, #160512, #330b26, #52133c) !important; }
-body.theme-ocean  { background: radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.22), transparent 45%), linear-gradient(155deg, #02111a, #05283a, #084259) !important; }
-body.theme-space  { background: radial-gradient(circle at 50% 15%, rgba(139, 92, 246, 0.22), transparent 50%), linear-gradient(155deg, #04040c, #0e0a24, #19123b) !important; }
+/* ── Themes & Accessibility ───────────────────────────────── */
+body.theme-fire   { background: linear-gradient(135deg, #1a0a00, #341100, #5c2000, #120600) !important; }
+body.theme-ice    { background: linear-gradient(135deg, #021320, #072c44, #0a4663, #041624) !important; }
+body.theme-forest { background: linear-gradient(135deg, #061408, #122b12, #1b421c, #071208) !important; }
+body.theme-neon   { background: linear-gradient(135deg, #04151c, #092b3a, #103a47, #051118) !important; }
+body.theme-sunset { background: linear-gradient(135deg, #18080a, #3a1414, #5c2314, #14090a) !important; }
+body.theme-ocean  { background: linear-gradient(135deg, #02101a, #052940, #0a4760, #031520) !important; }
+body.theme-space  { background: linear-gradient(135deg, #050812, #0d1628, #152238, #060a14) !important; }
 
-body.streak-hot  { box-shadow: inset 0 0 80px rgba(245, 158, 11, 0.16); }
-body.streak-fire { box-shadow: inset 0 0 110px rgba(244, 63, 94, 0.24); filter: saturate(1.15); }
-
-/* ── Accessibility Modes ── */
 body.reduced-motion *,
 body.reduced-motion *::before,
 body.reduced-motion *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
     }
 }
 
-body.high-contrast {
-    background: #000000 !important;
-    filter: contrast(1.35);
-}
-
-body.high-contrast .game-container,
-body.high-contrast .game-header,
-body.high-contrast .battlefield,
-body.high-contrast .status-panel,
-body.high-contrast .login-box,
-body.high-contrast .settings-box,
-body.high-contrast .leaderboard-box,
-body.high-contrast .highscore-panel {
-    background: #0a0a0a !important;
+body.high-contrast .arena-frame,
+body.high-contrast .hud-panel,
+body.high-contrast .hand-btn {
     border-color: #ffffff !important;
+    border-width: 2px !important;
 }
-
-body.high-contrast .hand-btn { border-color: #ffffff !important; }
-body.high-contrast #result,
-body.high-contrast .score-value { color: #ffffff !important; }
 
 body.light-mode {
-    background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.12), transparent 50%),
-                linear-gradient(155deg, #eef2ff, #e2e8f0, #f1f5f9) !important;
-    color: #0f172a !important;
-    color-scheme: light;
+    background: linear-gradient(180deg, #e8f1f8, #d4e2ee) !important;
+    color: #0e1d2b;
 }
 
-body.light-mode .arena-backdrop {
-    background-image:
-        linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-}
-
-body.light-mode .game-container {
-    background: rgba(255, 255, 255, 0.58) !important;
-    color: #0f172a !important;
-    border-color: rgba(15, 23, 42, 0.1) !important;
-}
-
-body.light-mode .game-header,
-body.light-mode .highscore-panel,
-body.light-mode .battlefield,
-body.light-mode .status-panel,
-body.light-mode .history-wrap,
-body.light-mode .progression-cluster,
-body.light-mode .mode-timer-cluster {
-    background: rgba(255, 255, 255, 0.85) !important;
-    color: #0f172a !important;
-    border-color: rgba(15, 23, 42, 0.12) !important;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
-}
-
-body.light-mode .game-header h1 {
-    background: none;
-    color: #0f172a !important;
-}
-
-body.light-mode .score-label,
-body.light-mode .winratio-label,
-body.light-mode .subtitle,
-body.light-mode .bo5-label,
-body.light-mode .bo5-rounds,
-body.light-mode .history-title,
-body.light-mode .level-progress-label,
-body.light-mode #opponent-label {
-    color: #475569 !important;
-}
-
-body.light-mode .tool-btn,
-body.light-mode .change-opp-btn,
-body.light-mode .mode-btn,
-body.light-mode .reset-btn,
-body.light-mode .reset-level-btn,
-body.light-mode .ach-open-btn {
-    color: #0f172a !important;
-    border-color: rgba(15, 23, 42, 0.18) !important;
-    background: rgba(15, 23, 42, 0.05) !important;
-}
-
-body.light-mode .mode-btn.active {
-    background: linear-gradient(135deg, var(--accent), #6366f1) !important;
-    color: #ffffff !important;
-    border-color: transparent !important;
-}
-
+body.light-mode .arena-frame,
+body.light-mode .hud-panel,
+body.light-mode .vs-stage,
 body.light-mode .hand-btn {
     background: rgba(255, 255, 255, 0.9) !important;
-    color: #0f172a !important;
-    border-color: rgba(15, 23, 42, 0.18) !important;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+    color: #0e1d2b !important;
 }
 
-body.light-mode .hand-key,
-body.light-mode .hand-beats {
-    color: #475569 !important;
-}
-
-body.light-mode .score-value,
-body.light-mode .welcome-name {
-    color: #b45309 !important;
-}
-
-body.light-mode .score-value.streak-val {
-    color: #0284c7 !important;
-}
+body.light-mode .hand-label,
+body.light-mode .brand-white { color: #0e1d2b !important; }
 
 body.font-small  { font-size: 13px; }
-body.font-medium { font-size: 15px; }
-body.font-large  { font-size: 18px; }
+body.font-medium { font-size: 16px; }
+body.font-large  { font-size: 18.5px; }
 
-/* ── Responsive Layout (Tablet & Mobile) ── */
-@media (max-width: 960px) {
-    .game-header {
-        grid-template-columns: 1fr;
-        justify-items: stretch;
-    }
-
-    .highscore-panel {
-        justify-content: space-around;
-    }
-
-    .header-right {
-        align-items: stretch;
-        flex-direction: row;
-        justify-content: space-between;
-        flex-wrap: wrap;
-    }
-
-    .game-tools {
-        justify-content: flex-start;
-    }
-
-    .arena-meta-row {
-        grid-template-columns: 1fr;
-    }
-
-    .arena-footer-dock {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 700px) {
-    .game-container {
-        padding: 8px 10px 16px;
-        gap: 8px;
-    }
-
+/* ── Responsive Breakpoints ───────────────────────────────── */
+@media (max-width: 980px) {
     .battlefield {
         grid-template-columns: 1fr;
-        padding: 10px 12px;
+        justify-items: center;
+        gap: 16px;
     }
+    .bf-left, .bf-right { align-items: center; }
+    .bf-right .bf-hp-wrap { flex-direction: row; }
+    .vs-stage { min-width: min(100%, 400px); margin-top: 12px; }
+    .hub-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .hub-actions-row { grid-template-columns: 1fr; }
+    .hud-center-meta { display: none; }
+}
 
-    .bf-center {
-        order: 3;
-        width: 100%;
-        flex-direction: row;
-        justify-content: center;
+@media (max-width: 720px) {
+    .game-container { padding: 0 10px 14px; }
+    .hud-header { flex-wrap: wrap; gap: 10px; }
+    .brand-title { font-size: 1.25rem; }
+    .brand-plate { padding: 8px 24px 8px 12px; }
+    .hand-buttons {
+        grid-template-columns: repeat(3, 1fr);
         gap: 10px;
     }
-
-    .hand-buttons {
-        width: 100%;
-        gap: 8px;
-    }
-
-    .hand-btn {
-        min-width: 0;
-        min-height: 104px;
-        padding: 10px 6px;
-    }
-
-    .bottom-bar > * {
-        flex: 1 1 120px;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .milestone-toast {
-        width: 88%;
-        padding: 16px 18px;
-    }
+    .hand-btn { min-height: 148px; padding: 14px 8px; }
+    .hand-icon svg { width: 52px; height: 52px; }
+    .hand-label { font-size: 0.98rem; }
+    .hand-beats { font-size: 0.65rem; }
+    .banner-plate { font-size: 1.15rem; padding: 7px 16px; }
+    .fighter-box { width: 96px; height: 96px; }
+    .opponent-cards { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .hub-topbar { flex-wrap: wrap; padding: 8px 12px; }
+    .hub-cards-grid { grid-template-columns: 1fr; }
+    .arena-footer { justify-content: center; }
 }

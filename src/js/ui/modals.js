@@ -257,6 +257,7 @@ function closeSession() {
 function closeTopModal() {
     const ids = [
         "confirm-overlay",
+        "about-overlay",
         "settings-overlay",
         "stats-overlay",
         "leaderboard-overlay",
@@ -265,7 +266,9 @@ function closeTopModal() {
         "profile-overlay",
         "share-overlay",
         "story-overlay",
-        "session-overlay"
+        "session-overlay",
+        "mode-select-overlay",
+        "home-hub-overlay"
     ];
     for (const id of ids) {
         const el = document.getElementById(id);

@@ -53,7 +53,7 @@ function handleLogin() {
         setTimeout(() => openStory(), 500);
     }
 
-    document.getElementById("mode-select-overlay").style.display = "flex";
+    openHomeHub();
     stopLoginAmbient();
     startBgMusic();
     setTimeout(showOnboardingTip, 2000);
@@ -171,7 +171,11 @@ function performLogoutReset() {
     document.getElementById("current-score").textContent = "0";
     document.getElementById("result").textContent = "";
     document.getElementById("result").className = "";
-    document.getElementById("vs-display").style.display = "none";
+    document.getElementById("player-pick").innerHTML = "";
+    document.getElementById("cpu-pick").innerHTML = "";
+    document.getElementById("vs-display").style.display = "flex";
+    const hub = document.getElementById("home-hub-overlay");
+    if (hub) hub.style.display = "none";
     document.getElementById("streak-msg").textContent = "";
     updateXPBar();
     updateWinRatio();

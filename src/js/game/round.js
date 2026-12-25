@@ -70,10 +70,10 @@ function play(event, playerChoice) {
 
     const p1Name = GameState.player.p1Name;
     const cpuEl = document.getElementById("cpu-pick");
-    document.getElementById("player-pick").textContent = emojiMap[actualChoice];
+    setWeaponSlot(document.getElementById("player-pick"), actualChoice);
     document.getElementById("vs-p1-label").textContent = p1Name;
     document.getElementById("vs-p2-label").textContent = "CPU";
-    cpuEl.textContent = "❓";
+    cpuEl.innerHTML = `<span style="opacity:0.65;font-family:var(--font-display);font-size:2.4rem;">?</span>`;
     cpuEl.classList.add("thinking");
     document.getElementById("vs-display").style.display = "flex";
     showTrashTalk();
@@ -81,12 +81,12 @@ function play(event, playerChoice) {
     if (GameState.powerUps.peekActive) {
         GameState.powerUps.peekActive = false;
         updateActiveBuffsUI();
-        cpuEl.textContent = emojiMap[cpuChoice];
-        setTimeout(() => { cpuEl.textContent = "❓"; }, 600);
+        setWeaponSlot(cpuEl, cpuChoice);
+        setTimeout(() => { cpuEl.innerHTML = `<span style="opacity:0.65;font-family:var(--font-display);font-size:2.4rem;">?</span>`; }, 600);
     }
     setTimeout(() => {
         cpuEl.classList.remove("thinking");
-        cpuEl.textContent = emojiMap[cpuChoice];
+        setWeaponSlot(cpuEl, cpuChoice);
         resolveRound(actualChoice, cpuChoice, p1Name, "CPU");
     }, 750);
 }
@@ -101,7 +101,9 @@ function handleFriendPick(choice) {
         document.getElementById("hand-buttons").style.visibility = "hidden";
         document.getElementById("friend-screen").style.display = "block";
         document.getElementById("friend-turn-label").textContent = `${p1Name} picked! Pass to ${p2Name}`;
-        document.getElementById("subtitle").textContent = `${p2Name}, it's your turn!`;
+        document.getElementById("subtitle").textContent = `${p2Name.toUpperCase()},`;
+        const acc = document.getElementById("subtitle-accent");
+        if (acc) acc.textContent = "YOUR TURN";
         setTimeout(() => {
             document.getElementById("friend-screen").style.display = "none";
             document.getElementById("hand-buttons").style.visibility = "visible";
@@ -110,12 +112,14 @@ function handleFriendPick(choice) {
     } else {
         s.gameActive = false;
         s.friendPhase = 1;
-        document.getElementById("player-pick").textContent = emojiMap[s.p1Choice];
-        document.getElementById("cpu-pick").textContent = emojiMap[choice];
+        setWeaponSlot(document.getElementById("player-pick"), s.p1Choice);
+        setWeaponSlot(document.getElementById("cpu-pick"), choice);
         document.getElementById("vs-p1-label").textContent = p1Name;
         document.getElementById("vs-p2-label").textContent = p2Name;
         document.getElementById("vs-display").style.display = "flex";
-        document.getElementById("subtitle").textContent = "Choose your weapon!";
+        document.getElementById("subtitle").textContent = "CHOOSE YOUR";
+        const acc = document.getElementById("subtitle-accent");
+        if (acc) acc.textContent = "WEAPON";
         resolveRound(s.p1Choice, choice, p1Name, p2Name);
     }
 }
@@ -479,15 +483,20 @@ function resetGame() {
     document.getElementById("result").textContent = "";
     document.getElementById("result").className = "";
     document.getElementById("streak-msg").textContent = "";
-    document.getElementById("vs-display").style.display = "none";
+    document.getElementById("player-pick").innerHTML = "";
+    document.getElementById("cpu-pick").innerHTML = "";
+    document.getElementById("vs-display").style.display = "flex";
     document.getElementById("friend-screen").style.display = "none";
     document.getElementById("hand-buttons").style.pointerEvents = "auto";
     document.getElementById("hand-buttons").style.visibility = "visible";
-    document.getElementById("subtitle").textContent = "Choose your weapon!";
+    document.getElementById("subtitle").textContent = "CHOOSE YOUR";
+    const subAcc = document.getElementById("subtitle-accent");
+    if (subAcc) subAcc.textContent = "WEAPON";
     document.getElementById("bo5-player").textContent = "0";
     document.getElementById("bo5-cpu").textContent = "0";
     document.getElementById("bo5-rounds").textContent =
         s.gameMode === "bo5" ? "Round 1 of 5" : s.gameMode === "sudden-death" ? "💀 Sudden Death" : "Free Play";
+    if (typeof syncPauseDock === "function") syncPauseDock();
 
     const undoBtn = document.getElementById("undo-btn");
     if (undoBtn) undoBtn.style.display = "none";

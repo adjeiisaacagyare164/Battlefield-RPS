@@ -26,9 +26,9 @@ document.addEventListener("keydown", (e) => {
         return;
     }
     if (s.isPaused || !s.gameActive) return;
-    if (e.key === "r" || e.key === "R") play(null, "rock");
-    if (e.key === "p" || e.key === "P") play(null, "paper");
-    if (e.key === "s" || e.key === "S") play(null, "scissors");
+    if (e.key === "r" || e.key === "R" || e.key === "1") play(null, "rock");
+    if (e.key === "p" || e.key === "P" || e.key === "2") play(null, "paper");
+    if (e.key === "s" || e.key === "S" || e.key === "3") play(null, "scissors");
 });
 
 // ── Gamepad Polling ───────────────────────────────────────
