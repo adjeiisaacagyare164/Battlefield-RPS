@@ -259,8 +259,6 @@ body:has(#confirm-overlay[style*="flex"]) {
         padding: 12px 4px 10px;
         gap: 3px;
     }
-    .hand-btn::before { inset: 4px; }
-    .hand-btn::after { inset: 22px 0; border-left-width: 2px; border-right-width: 2px; }
     .hand-icon svg { width: 46px; height: 46px; }
     .hand-label {
         font-size: 0.82rem;
