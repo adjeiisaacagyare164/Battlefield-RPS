@@ -159,6 +159,7 @@ function performLogoutReset() {
     GameState.powerUps.shieldActive = false;
     GameState.powerUps.doubleActive = false;
     GameState.powerUps.peekActive = false;
+    GameState.powerUps.peekChoice = null;
     GameState.story.progress = {};
 
     document.getElementById("welcome-name").textContent = "";

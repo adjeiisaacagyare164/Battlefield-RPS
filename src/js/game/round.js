@@ -483,6 +483,9 @@ function resetGame() {
     s.hotHandCount = 0;
     s.streakProtectionActive = false;
     s.streakProtectionUsed = false;
+    GameState.powerUps.peekActive = false;
+    GameState.powerUps.peekChoice = null;
+    updateActiveBuffsUI();
 
     document.getElementById("streak").textContent = "0";
     document.getElementById("current-score").textContent = "0";

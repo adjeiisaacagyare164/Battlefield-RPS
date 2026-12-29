@@ -1,5 +1,6 @@
 const { app, BrowserWindow, shell } = require('electron');
 const path = require('path');
+const { pathToFileURL } = require('url');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -31,7 +32,7 @@ function createWindow() {
 
   // Prevent unexpected navigation away from the local app
   win.webContents.on('will-navigate', (event, navigationUrl) => {
-    const appUrl = `file://${path.join(__dirname, 'index.html').replace(/\\/g, '/')}`;
+    const appUrl = pathToFileURL(path.join(__dirname, 'index.html')).href;
     if (!navigationUrl.startsWith(appUrl)) {
       event.preventDefault();
     }

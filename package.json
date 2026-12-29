@@ -1,15 +1,15 @@
 {
-  "name": "rock-paper-scissors-app",
+  "name": "battlefield-rps",
   "version": "1.0.0",
-  "description": "Desktop application version of the Rock Paper Scissors game.",
+  "description": "Desktop and web tactical Rock-Paper-Scissors game.",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder"
   },
   "build": {
-    "appId": "com.rockpaperscissors.app",
-    "productName": "Rock Paper Scissors",
+    "appId": "com.battlefieldrps.app",
+    "productName": "Battlefield RPS",
     "directories": {
       "output": "dist"
     },
