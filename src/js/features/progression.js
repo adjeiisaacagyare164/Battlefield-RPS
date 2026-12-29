@@ -243,7 +243,15 @@ function claimPowerUp() {
     document.getElementById("powerup-offer").style.display = "none";
     if (offer.id === "shield") { puState.shieldActive = true; showPowerUpActive("🛡️ Shield Active!"); }
     if (offer.id === "double") { puState.doubleActive = true; showPowerUpActive("⚡ Double Win Active!"); }
-    if (offer.id === "peek")   { puState.peekActive = true; showPowerUpActive("👁️ Peek Active!"); }
+    if (offer.id === "peek") {
+        puState.peekActive = true;
+        puState.peekChoice = getCpuChoice();
+        const cpuEl = document.getElementById("cpu-pick");
+        if (cpuEl && typeof setWeaponSlot === "function") {
+            setWeaponSlot(cpuEl, puState.peekChoice);
+        }
+        showPowerUpActive(`👁️ Peek: CPU chose ${puState.peekChoice}!`);
+    }
     if (offer.id === "freeze") {
         GameState.timer.timeLeft = Math.min(GameState.timer.timeLeft + 5, LEVELS[GameState.level.index].timer + 5);
         updateTimerUI();

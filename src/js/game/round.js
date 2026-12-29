@@ -27,10 +27,6 @@ function startSuddenDeath() {
     setGameMode("sudden-death");
 }
 
-function checkSuddenDeath() {
-    return GameState.session.sdActive && GameState.session.streak >= 5;
-}
-
 function play(event, playerChoice) {
     let actualEvent = event;
     let actualChoice = playerChoice;
@@ -63,8 +59,14 @@ function play(event, playerChoice) {
     stopTimer();
     playClickSfx();
 
-    // Fair CPU selection: compute CPU move BEFORE recording current player move
-    const cpuChoice = getCpuChoice();
+    // Fair CPU selection: honor pre-rolled Peek choice if active, otherwise compute BEFORE recording current move
+    const peeked = GameState.powerUps.peekActive && GameState.powerUps.peekChoice;
+    const cpuChoice = peeked ? GameState.powerUps.peekChoice : getCpuChoice();
+    if (GameState.powerUps.peekActive) {
+        GameState.powerUps.peekActive = false;
+        GameState.powerUps.peekChoice = null;
+        updateActiveBuffsUI();
+    }
     s.playerHistory.push(actualChoice);
     if (s.playerHistory.length > 10) s.playerHistory.shift();
 
@@ -73,17 +75,13 @@ function play(event, playerChoice) {
     setWeaponSlot(document.getElementById("player-pick"), actualChoice);
     document.getElementById("vs-p1-label").textContent = p1Name;
     document.getElementById("vs-p2-label").textContent = "CPU";
-    cpuEl.innerHTML = `<span style="opacity:0.65;font-family:var(--font-display);font-size:2.4rem;">?</span>`;
+    if (!peeked) {
+        cpuEl.innerHTML = `<span style="opacity:0.65;font-family:var(--font-display);font-size:2.4rem;">?</span>`;
+    }
     cpuEl.classList.add("thinking");
     document.getElementById("vs-display").style.display = "flex";
     showTrashTalk();
 
-    if (GameState.powerUps.peekActive) {
-        GameState.powerUps.peekActive = false;
-        updateActiveBuffsUI();
-        setWeaponSlot(cpuEl, cpuChoice);
-        setTimeout(() => { cpuEl.innerHTML = `<span style="opacity:0.65;font-family:var(--font-display);font-size:2.4rem;">?</span>`; }, 600);
-    }
     setTimeout(() => {
         cpuEl.classList.remove("thinking");
         setWeaponSlot(cpuEl, cpuChoice);
@@ -159,7 +157,17 @@ function resolveRound(c1, c2, name1, name2) {
             GameState.level.wins++;
             checkPowerUp();
         }
-        trackWeaponStat(c1, "win");
+        if (s.opponent === "cpu") {
+            trackWeaponStat(c1, "win");
+            if (s.currentScore > p.highScore) {
+                p.highScore = s.currentScore;
+                p.highScoreUser = p.p1Name;
+                localStorage.setItem("rps_highscore", String(p.highScore));
+                localStorage.setItem("rps_highscore_user", p.highScoreUser);
+                document.getElementById("highscore").textContent = p.highScore;
+                document.getElementById("highscore-user").textContent = `by ${p.highScoreUser}`;
+            }
+        }
         document.getElementById("current-score").textContent = s.currentScore;
         document.getElementById("streak").textContent = s.streak;
 
@@ -169,15 +177,6 @@ function resolveRound(c1, c2, name1, name2) {
             document.getElementById("bo5-player").textContent = s.currentScore;
         }
 
-        if (s.currentScore > p.highScore) {
-            p.highScore = s.currentScore;
-            p.highScoreUser = p.p1Name;
-            localStorage.setItem("rps_highscore", String(p.highScore));
-            localStorage.setItem("rps_highscore_user", p.highScoreUser);
-            document.getElementById("highscore").textContent = p.highScore;
-            document.getElementById("highscore-user").textContent = `by ${p.highScoreUser}`;
-        }
-
         resultEl.textContent = `🎉 ${name1} wins! ${c1} beats ${c2}`;
         resultEl.classList.add("win");
         showStreakMessage(s.streak);
@@ -185,11 +184,24 @@ function resolveRound(c1, c2, name1, name2) {
         addHistory(emojiMap[c1], emojiMap[c2], "win");
         bfWin();
         trackStoryProgress("win", c1);
-        if (s.opponent === "cpu") checkLevelUp();
-        checkAchievements(s.currentScore);
+        if (s.opponent === "cpu") {
+            checkLevelUp();
+            checkAchievements(s.currentScore);
+        }
     } else {
         outcome = "lose";
-        if (checkStreakProtection("lose")) {
+        if (pu.shieldActive) {
+            pu.shieldActive = false;
+            updateActiveBuffsUI();
+            outcome = "tie";
+            document.getElementById("streak").textContent = s.streak;
+            resultEl.textContent = "🛡️ Shield blocked the loss!";
+            resultEl.className = "tie";
+            playTieSfx();
+            addHistory(emojiMap[c1], emojiMap[c2], "tie");
+            bfTie();
+            showPowerUpActive("🛡️ Shield blocked the loss!");
+        } else if (checkStreakProtection("lose")) {
             document.getElementById("streak").textContent = s.streak;
             resultEl.textContent = "🛡️ Streak Protected!";
             resultEl.className = "tie";
@@ -203,19 +215,13 @@ function resolveRound(c1, c2, name1, name2) {
             resultEl.classList.add("lose");
             playLoseSfx();
             addHistory(emojiMap[c1], emojiMap[c2], "lose");
-            trackWeaponStat(c1, "lose");
+            if (s.opponent === "cpu") trackWeaponStat(c1, "lose");
             bfLose();
             trackStoryProgress("lose", c1);
 
             if (s.opponent === "friend" && s.gameMode !== "bo5") {
                 s.p2Score++;
                 document.getElementById("bo5-cpu").textContent = s.p2Score;
-            }
-
-            if (pu.shieldActive) {
-                pu.shieldActive = false;
-                updateActiveBuffsUI();
-                showPowerUpActive("🛡️ Shield blocked the loss!");
             } else if (s.opponent === "cpu") {
                 checkLevelDown();
             }

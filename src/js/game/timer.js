@@ -68,13 +68,20 @@ function autoLose() {
     document.getElementById("streak-msg").textContent = "";
     playLoseSfx();
     addHistory("⏰", "?", "lose");
+    bfLose();
+    trackSessionOutcome("lose");
+    updateWinRatio();
     if (s.opponent === "cpu") checkLevelDown();
     if (s.sdActive) {
         s.sdActive = false;
         setTimeout(resetGame, 2000);
         return;
     }
-    if (s.gameMode === "free") setTimeout(() => startTimer(), 1500);
+    if (s.gameMode === "free") {
+        setTimeout(() => {
+            if (!GameState.session.isPaused) startTimer();
+        }, 1500);
+    }
 }
 
 function togglePause() {
