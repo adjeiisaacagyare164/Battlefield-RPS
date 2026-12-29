@@ -705,13 +705,8 @@
                         <svg width="16" height="16"><use href="#icon-home"/></svg>
                     </button>
                     <button type="button" class="tool-btn" id="sound-fab" aria-pressed="false" onclick="toggleSound()" aria-label="Toggle sound" title="Sound">🔊</button>
-                    <button type="button" class="tool-btn" id="theme-fab" onclick="cycleTheme()" aria-label="Change theme" title="Theme">🎨</button>
-                    <button type="button" class="tool-btn" id="avatar-fab" onclick="cycleAvatar()" aria-label="Change avatar" title="Avatar">👤</button>
                     <button type="button" class="tool-btn" id="settings-fab" onclick="openSettings()" aria-label="Open settings" title="Settings">
                         <svg width="16" height="16"><use href="#icon-settings"/></svg>
-                    </button>
-                    <button type="button" class="tool-btn" id="help-fab" onclick="openAbout()" aria-label="Controls and about" title="Controls & About">
-                        <svg width="16" height="16"><use href="#icon-info"/></svg>
                     </button>
                 </div>
 
@@ -903,7 +898,6 @@
                             <div class="level-progress-fill" id="level-progress-fill"></div>
                         </div>
                         <div class="level-progress-label" id="level-progress-label">0/3 wins · 0/3 losses</div>
-                        <button type="button" class="mini-hud-btn" onclick="resetLevel()" title="Reset level">↺</button>
                     </div>
                     <div class="xp-bar-wrap" id="xp-bar-wrap">
                         <div class="xp-label"><span id="xp-rank-title">Rookie</span> · <span id="xp-val">0</span> XP</div>
@@ -925,10 +919,6 @@
                         <button type="button" class="mode-btn" id="mode-sd" onclick="startSuddenDeath()">SD</button>
                     </div>
                     <button type="button" class="mini-hud-btn gold-tint" onclick="resetGame()">↻ New</button>
-                    <button type="button" class="mini-hud-btn" onclick="confirmAction('change')">⇄ Switch</button>
-                    <button type="button" class="mini-hud-btn" onclick="openAchievements()">🏅</button>
-                    <button type="button" class="mini-hud-btn" onclick="openStats()">📊</button>
-                    <button type="button" class="mini-hud-btn" onclick="openShare()">↗</button>
                     <button type="button" class="mini-hud-btn" id="undo-btn" onclick="undoLastRound()" style="display:none;">↩ Undo</button>
                 </div>
             </footer>
